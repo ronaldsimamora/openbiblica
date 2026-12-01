@@ -1,3 +1,5 @@
+🇬🇧 **English** · 🇮🇩 [Bahasa Indonesia](README.id.md)
+
 # Openbiblica - Bible Study & Translation (Odoo 20)
 
 Read, study and translate the Bible on your Odoo website. Bible projects with books, chapters and verses,

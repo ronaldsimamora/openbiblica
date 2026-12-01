@@ -1,3 +1,5 @@
+🇮🇩 **Bahasa Indonesia** · 🇬🇧 [English](README.md)
+
 # Openbiblica - Studi & Terjemahan Alkitab (Odoo 20)
 
 Baca, pelajari, dan terjemahkan Alkitab di website Odoo Anda. Proyek Alkitab dengan kitab, pasal, dan ayat,
