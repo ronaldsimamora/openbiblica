@@ -24,7 +24,7 @@ Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahas
 - **My Projects** (`/my/openbiblica`): the bible and dictionary projects you own or edit as a team member.
 - **Back office**: an Openbiblica app with bibles, books, chapters, verses, words, meanings, languages and user settings.
 
-## Included texts (data/)
+## Included texts (openbiblica/data/)
 | Text | Books | License |
 |---|---|---|
 | unfoldingWord® Hebrew Bible | 39 (Old Testament) | CC BY-SA 4.0 |
@@ -32,7 +32,7 @@ Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahas
 | World English Bible (WEB) | 81 (incl. deuterocanonical) | Public domain |
 | Strong's Greek & Hebrew dictionaries (Open Scriptures) | - | CC BY-SA |
 
-Sources and attribution: [data/README.md](data/README.md).
+Sources and attribution: [openbiblica/data/README.md](openbiblica/data/README.md).
 
 ## Installation
 1. Copy this `openbiblica` folder into your Odoo 20 addons path.
@@ -46,8 +46,8 @@ Sources and attribution: [data/README.md](data/README.md).
 **From the website** (any logged-in user, for their own projects):
 1. **My Projects > Create New** (Bible): name and language, then **Add New** book and upload its USFM file.
 2. On the book page click **Install USFM**; the page installs the book chapter by chapter.
-3. **My Projects > Create New** (Dictionary): source and target language, upload `data/greek.js.txt` or
-   `data/hebrew.js.txt`, then **Install Dictionary**.
+3. **My Projects > Create New** (Dictionary): source and target language, upload `openbiblica/data/greek.js.txt` or
+   `openbiblica/data/hebrew.js.txt`, then **Install Dictionary**.
 
 **Everything at once** (about 2 minutes for ~69,000 verses and both dictionaries), from the Odoo shell:
 
@@ -55,7 +55,7 @@ Sources and attribution: [data/README.md](data/README.md).
 python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py
 ```
 
-With the Windows installer, `scripts/create_ready_db.ps1` (PowerShell as administrator) creates a new database,
+With the Windows installer, `openbiblica/scripts/create_ready_db.ps1` (PowerShell as administrator) creates a new database,
 installs the module and loads all data in one go. It asks for the admin password of the new database.
 
 ## Using it
@@ -88,4 +88,4 @@ Questions and bug reports: mr.ronald.simamora@gmail.com or the issues of this re
 
 ## License
 Code: LGPL-3 ([LICENSE](LICENSE)). Original module © Openbiblica; Odoo 20 port by Ronald Simamora.
-Bible texts and dictionaries keep their own licenses: see [data/README.md](data/README.md).
+Bible texts and dictionaries keep their own licenses: see [openbiblica/data/README.md](openbiblica/data/README.md).

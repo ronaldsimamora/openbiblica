@@ -24,7 +24,7 @@ Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) 
 - **My Projects** (`/my/openbiblica`): proyek Alkitab dan kamus milik Anda atau tempat Anda menjadi anggota tim.
 - **Back office**: aplikasi Openbiblica berisi Alkitab, kitab, pasal, ayat, kata, arti, bahasa, dan pengaturan user.
 
-## Teks yang disertakan (data/)
+## Teks yang disertakan (openbiblica/data/)
 | Teks | Kitab | Lisensi |
 |---|---|---|
 | unfoldingWord® Hebrew Bible | 39 (Perjanjian Lama) | CC BY-SA 4.0 |
@@ -32,7 +32,7 @@ Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) 
 | World English Bible (WEB) | 81 (termasuk deuterokanonika) | Public domain |
 | Kamus Strong Yunani & Ibrani (Open Scriptures) | - | CC BY-SA |
 
-Sumber dan atribusi: [data/README.md](data/README.md).
+Sumber dan atribusi: [openbiblica/data/README.md](openbiblica/data/README.md).
 
 ## Instalasi
 1. Salin folder `openbiblica` ini ke addons path Odoo 20 Anda.
@@ -46,8 +46,8 @@ Sumber dan atribusi: [data/README.md](data/README.md).
 **Dari website** (setiap user yang login, untuk proyeknya sendiri):
 1. **My Projects > Create New** (Bible): isi nama dan bahasa, lalu **Add New** kitab dan unggah file USFM-nya.
 2. Di halaman kitab klik **Install USFM**; halaman akan menginstal kitab pasal demi pasal.
-3. **My Projects > Create New** (Dictionary): pilih bahasa sumber dan tujuan, unggah `data/greek.js.txt` atau
-   `data/hebrew.js.txt`, lalu **Install Dictionary**.
+3. **My Projects > Create New** (Dictionary): pilih bahasa sumber dan tujuan, unggah `openbiblica/data/greek.js.txt` atau
+   `openbiblica/data/hebrew.js.txt`, lalu **Install Dictionary**.
 
 **Semua sekaligus** (sekitar 2 menit untuk ~69.000 ayat dan kedua kamus), lewat Odoo shell:
 
@@ -55,7 +55,7 @@ Sumber dan atribusi: [data/README.md](data/README.md).
 python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py
 ```
 
-Untuk installer Windows, `scripts/create_ready_db.ps1` (PowerShell sebagai administrator) membuat database baru,
+Untuk installer Windows, `openbiblica/scripts/create_ready_db.ps1` (PowerShell sebagai administrator) membuat database baru,
 menginstal modul, dan memuat semua data sekaligus. Skrip ini menanyakan password admin database baru.
 
 ## Cara pakai
@@ -87,4 +87,4 @@ Pertanyaan dan laporan bug: mr.ronald.simamora@gmail.com atau issues di reposito
 
 ## Lisensi
 Kode: LGPL-3 ([LICENSE](LICENSE)). Modul asli © Openbiblica; port Odoo 20 oleh Ronald Simamora.
-Teks Alkitab dan kamus memakai lisensinya masing-masing: lihat [data/README.md](data/README.md).
+Teks Alkitab dan kamus memakai lisensinya masing-masing: lihat [openbiblica/data/README.md](openbiblica/data/README.md).
