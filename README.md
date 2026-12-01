@@ -7,6 +7,10 @@ frequencies, Strong's dictionaries, full-text search, and team projects for tran
 Odoo 20 Community port of the Odoo 14 module **Openbiblica 1.4** ([openbiblica.com](https://www.openbiblica.com)),
 published with the permission of its authors. Free, LGPL-3. Bahasa Indonesia: [README.id.md](README.id.md).
 
+Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM)
+
+[![Openbiblica for Odoo 20 - video tutorial](https://i.ytimg.com/vi/HEne-0YYgac/hqdefault.jpg)](https://www.youtube.com/watch?v=HEne-0YYgac)
+
 ## Features
 - **Bible projects** on the website (`/bibles`): books, chapters and verses, with an owner and a team of editors.
 - **USFM import / export**: upload a `.usfm` / `.sfm` file per book and install it chapter by chapter; export a

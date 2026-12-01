@@ -7,6 +7,10 @@ kamus Strong, pencarian, serta proyek tim untuk penerjemah.
 Port Odoo 20 Community dari modul Odoo 14 **Openbiblica 1.4** ([openbiblica.com](https://www.openbiblica.com)),
 dipublikasikan dengan izin penulisnya. Gratis, LGPL-3. English: [README.md](README.md).
 
+Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) · [English](https://www.youtube.com/watch?v=HEne-0YYgac)
+
+[![Openbiblica untuk Odoo 20 - video tutorial](https://i.ytimg.com/vi/9PK0p9n2ybM/hqdefault.jpg)](https://www.youtube.com/watch?v=9PK0p9n2ybM)
+
 ## Fitur
 - **Proyek Alkitab** di website (`/bibles`): kitab, pasal, dan ayat, dengan pemilik dan tim editor.
 - **Impor / ekspor USFM**: unggah file `.usfm` / `.sfm` per kitab dan instal pasal demi pasal; ekspor proyek
