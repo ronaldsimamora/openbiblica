@@ -93,9 +93,9 @@
             <div id="wrap" class="o_openbiblica">
                 <div class="bg-light border-bottom py-2 mb-3 d-print-none">
                     <div class="container d-flex flex-column gap-2">
-                        <t t-call="openbiblica.search_bible"/>
-                        <t t-call="openbiblica.search_dictionary"/>
-                        <t t-call="openbiblica.editor_toolbar"/>
+                        <t t-call="openbiblica_odoo.search_bible"/>
+                        <t t-call="openbiblica_odoo.search_dictionary"/>
+                        <t t-call="openbiblica_odoo.editor_toolbar"/>
                     </div>
                 </div>
                 <t t-out="0"/>
@@ -111,7 +111,7 @@
 
     <!-- Self-submitting POST step, used to chain multi-step jobs without state-changing GET requests -->
     <template id="auto_post" name="Openbiblica Next Step">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_install_next">
                 <h1 align="center" t-out="message or 'Please wait...'"/>
                 <form t-att-action="url" method="post" role="form">
@@ -124,7 +124,7 @@
 
     <!-- replaces the Odoo 14 inheritance of portal.portal_my_home -->
     <template id="my_projects" name="My Biblica Projects">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <table class="table">
                     <tr>

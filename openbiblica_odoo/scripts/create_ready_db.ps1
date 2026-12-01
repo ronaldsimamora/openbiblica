@@ -62,7 +62,7 @@ try {
 }
 
 Write-Host '2/3 Installing Openbiblica (website, portal)...'
-& $python $odooBin -c $config -D $dataDir -d $DbName -i openbiblica --stop-after-init --logfile $log
+& $python $odooBin -c $config -D $dataDir -d $DbName -i openbiblica_odoo --stop-after-init --logfile $log
 if ($LASTEXITCODE -ne 0) { throw "Module installation failed, see $log" }
 
 Write-Host '3/3 Loading bibles, dictionaries and word frequencies (takes a while)...'

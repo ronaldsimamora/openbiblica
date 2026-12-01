@@ -26,7 +26,7 @@ Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahas
 - **My Projects** (`/my/openbiblica`): the bible and dictionary projects you own or edit as a team member.
 - **Back office**: an Openbiblica app with bibles, books, chapters, verses, words, meanings, languages and user settings.
 
-## Included texts (openbiblica/data/)
+## Included texts (openbiblica_odoo/data/)
 | Text | Books | License |
 |---|---|---|
 | unfoldingWord® Hebrew Bible | 39 (Old Testament) | CC BY-SA 4.0 |
@@ -36,30 +36,30 @@ Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahas
 | Alkitab Tanpa Ragi | 1 (Matthew) | From Openbiblica 1.4, with the authors' permission |
 | Strong's Greek & Hebrew dictionaries (Open Scriptures) | - | CC BY-SA |
 
-Sources and attribution: [openbiblica/data/README.md](openbiblica/data/README.md).
+Sources and attribution: [openbiblica_odoo/data/README.md](openbiblica_odoo/data/README.md).
 
 ## Installation
-1. Copy this `openbiblica` folder into your Odoo 20 addons path.
+1. Copy the `openbiblica_odoo` folder into your Odoo 20 addons path.
 2. Install the Python package in Odoo's Python: `pip install transliterate`.
    With the Windows installer, run PowerShell as administrator:
    `& "C:\Program Files\Odoo 20.0.xxxxxxxx\python\python.exe" -m pip install --no-user transliterate`
-3. Restart Odoo, click **Apps > Update Apps List**, search for "Openbiblica" and click **Install**
+3. Restart Odoo, click **Apps > Update Apps List**, search for "Openbiblica" (technical name `openbiblica_odoo`) and click **Install**
    (Website and Portal are installed with it).
 
 ## Loading the bibles and dictionaries
 **From the website** (any logged-in user, for their own projects):
 1. **My Projects > Create New** (Bible): name and language, then **Add New** book and upload its USFM file.
 2. On the book page click **Install USFM**; the page installs the book chapter by chapter.
-3. **My Projects > Create New** (Dictionary): source and target language, upload `openbiblica/data/greek.js.txt` or
-   `openbiblica/data/hebrew.js.txt`, then **Install Dictionary**.
+3. **My Projects > Create New** (Dictionary): source and target language, upload `openbiblica_odoo/data/greek.js.txt` or
+   `openbiblica_odoo/data/hebrew.js.txt`, then **Install Dictionary**.
 
 **Everything at once** (about 3 minutes for ~101,000 verses and both dictionaries), from the Odoo shell:
 
 ```
-python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py
+python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica_odoo/scripts/load_all_data.py
 ```
 
-With the Windows installer, `openbiblica/scripts/create_ready_db.ps1` (PowerShell as administrator) creates a new database,
+With the Windows installer, `openbiblica_odoo/scripts/create_ready_db.ps1` (PowerShell as administrator) creates a new database,
 installs the module and loads all data in one go. It asks for the admin password of the new database.
 
 ## Using it
@@ -92,4 +92,4 @@ Questions and bug reports: mr.ronald.simamora@gmail.com or the issues of this re
 
 ## License
 Code: LGPL-3 ([LICENSE](LICENSE)). Original module © Openbiblica; Odoo 20 port by Ronald Simamora.
-Bible texts and dictionaries keep their own licenses: see [openbiblica/data/README.md](openbiblica/data/README.md).
+Bible texts and dictionaries keep their own licenses: see [openbiblica_odoo/data/README.md](openbiblica_odoo/data/README.md).

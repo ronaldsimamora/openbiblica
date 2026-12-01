@@ -30,8 +30,8 @@ class WebsiteInstaller(http.Controller):
         if rest:
             write_binary_text(book_id, 'rest', rest)
             if bible_id:
-                return request.render("openbiblica.install_next_b", n_values)
-            return request.render("openbiblica.install_next", n_values)
+                return request.render("openbiblica_odoo.install_next_b", n_values)
+            return request.render("openbiblica_odoo.install_next", n_values)
         book_id.write({'rest': False, 'is_installed': True})
         return None
 
@@ -104,7 +104,7 @@ class WebsiteInstaller(http.Controller):
                 'book_id': book_id,
                 'bible_id': bible_id,
             }
-            return request.render("openbiblica.cleaning", values)
+            return request.render("openbiblica_odoo.cleaning", values)
         return request.redirect('/book/%s' % slug(book_id))
 
     @http.route(['/cleaning/p/'], type=JSONRPC, auth="user", website=True)
@@ -269,7 +269,7 @@ class WebsiteInstaller(http.Controller):
                 's_chapter_id': s_book_id.chapter_ids[0].id,
                 'book_id': book_id.id,
             }
-            return request.render("openbiblica.sourcing", values)
+            return request.render("openbiblica_odoo.sourcing", values)
         return request.redirect('/book/%s' % slug(book_id)) if book_id else go_back()
 
     @http.route(['/sourcing/b'], type='http', auth="user", methods=['POST'], website=True)
@@ -302,7 +302,7 @@ class WebsiteInstaller(http.Controller):
                                         ('sequence', '=', s_book_id.sequence)], limit=1).id,
                 'bible_id': bible_id.id,
             }
-            return request.render("openbiblica.sourcing", values)
+            return request.render("openbiblica_odoo.sourcing", values)
         return request.redirect('/bible/%s' % slug(bible_id))
 
     @http.route('/source/c/<int:book>', type='http', auth="user", website=True)
@@ -311,7 +311,7 @@ class WebsiteInstaller(http.Controller):
             'book_id': self._get_book(book),
             'user_id': request.env.user,
         }
-        return request.render("openbiblica.source_book", values)
+        return request.render("openbiblica_odoo.source_book", values)
 
     @http.route('/source/b/<int:bible>', type='http', auth="user", website=True)
     def source_bible(self, bible=0, **kwargs):
@@ -319,7 +319,7 @@ class WebsiteInstaller(http.Controller):
             'bible_id': request.env['openbiblica.bible'].sudo().browse(bible).exists(),
             'user_id': request.env.user,
         }
-        return request.render("openbiblica.source_bible", values)
+        return request.render("openbiblica_odoo.source_bible", values)
 
     @http.route(['/main/c/source/<model("openbiblica.book"):book_id>/<model("openbiblica.book"):source_id>'],
                 type='http', auth='user', website=True, methods=['POST'])
@@ -386,7 +386,7 @@ class WebsiteInstaller(http.Controller):
             's_chapter_id': source_id.chapter_ids[0].id,
             'book_id': book_id.id,
         }
-        return request.render("openbiblica.sourcing", values)
+        return request.render("openbiblica_odoo.sourcing", values)
 
     # ------------------------------------------------------------------
     # copy content from a source
@@ -490,7 +490,7 @@ class WebsiteInstaller(http.Controller):
                 's_chapter_id': source_id.chapter_ids[0].id,
                 'book_id': book_id.id,
             }
-            return request.render("openbiblica.copying", values)
+            return request.render("openbiblica_odoo.copying", values)
         return go_back()
 
     @http.route(['/copy/b/source/<model("openbiblica.bible"):bible_id>/<model("openbiblica.bible"):source_id>'],
@@ -517,7 +517,7 @@ class WebsiteInstaller(http.Controller):
                                         ('sequence', '=', s_book_id.sequence)], limit=1).id,
                 'bible_id': bible_id.id,
             }
-            return request.render("openbiblica.copying", values)
+            return request.render("openbiblica_odoo.copying", values)
         return go_back()
 
     @http.route(['/copy/p/source/<model("openbiblica.chapter"):chapter_id>/<model("openbiblica.chapter"):source_id>'],
@@ -609,7 +609,7 @@ class WebsiteInstaller(http.Controller):
                 's_chapter_id': source_id.chapter_ids[0].id,
                 'book_id': book_id.id,
             }
-            return request.render("openbiblica.remove_source", values)
+            return request.render("openbiblica_odoo.remove_source", values)
         return go_back()
 
     @http.route(['/remove/b/source/<model("openbiblica.bible"):bible_id>/<model("openbiblica.bible"):source_id>'],
@@ -626,7 +626,7 @@ class WebsiteInstaller(http.Controller):
                             'book_id': book_id.id,
                             'bible_id': bible_id.id,
                         }
-                        return request.render("openbiblica.remove_source", values)
+                        return request.render("openbiblica_odoo.remove_source", values)
                     self._remove_source(book_id, s_book_id)
             self._remove_source(bible_id, source_id)
             return request.redirect('/bible/%s' % slug(bible_id))
@@ -690,7 +690,7 @@ class WebsiteInstaller(http.Controller):
     # ------------------------------------------------------------------
     @http.route(['/wordmapping/'], type='http', auth='user', website=True)
     def wordmapping(self, **kwargs):
-        return request.render("openbiblica.wordmapping", {'user_id': request.env.user})
+        return request.render("openbiblica_odoo.wordmapping", {'user_id': request.env.user})
 
     @http.route(['/wordmappingjs'], type=JSONRPC, auth="user", website=True)
     def wordmappingjs(self, tot=None, **kwargs):

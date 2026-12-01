@@ -2,7 +2,7 @@
 <odoo>
 
     <template id="view_verse" name="Verse">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="o_source_menu" t-if="source_id"/>
                 <div class="o_edit_mode" t-if="verse_id.create_id == user_id or user_id in verse_id.bible_id.team_ids"/>
@@ -10,9 +10,9 @@
                     <input type="hidden" name="t_book_id" t-att-value="book_id.id"/>
                     <input type="hidden" name="t_book_name" t-att-value="book_id.name"/>
                 </div>
-                <t t-call="openbiblica.view_ordinary_verse" dict_id="False"/>
+                <t t-call="openbiblica_odoo.view_ordinary_verse" dict_id="False"/>
                 <div t-if="source_id" name="source_item">
-                    <t t-call="openbiblica.view_ordinary_verse" dict_id="book_id.dictionary_id.id" verse_id="source_id" chapter_id="source_id.chapter_id" book_id="source_id.book_id" bible_id="source_id.bible_id"/>
+                    <t t-call="openbiblica_odoo.view_ordinary_verse" dict_id="book_id.dictionary_id.id" verse_id="source_id" chapter_id="source_id.chapter_id" book_id="source_id.book_id" bible_id="source_id.bible_id"/>
                 </div>
                 <table t-if="verse_id.create_id == user_id or user_id in verse_id.bible_id.team_ids" class="table" id="Selections" name='show_items' style="display:none;">
                     <tr t-if="book_id.source_ids" name="source_item">
@@ -41,8 +41,8 @@
                         </td>
                     </tr>
                 </table>
-                <t t-call="openbiblica.verse_editor"/>
-                <t t-call="openbiblica.verse_navigation"/>
+                <t t-call="openbiblica_odoo.verse_editor"/>
+                <t t-call="openbiblica_odoo.verse_navigation"/>
             </div>
         </t>
     </template>
@@ -82,7 +82,7 @@
                     </h5>
                     <h1 align="center" t-field="verse_id.content"/>
                     <t t-if="not dict_id and bible_id.default_dictionary_id"  t-set="dict_id" t-value="bible_id.default_dictionary_id.id" />
-                    <t t-if="verse_id.lang_id.allow_dictionary" t-call="openbiblica.transliterate"
+                    <t t-if="verse_id.lang_id.allow_dictionary" t-call="openbiblica_odoo.transliterate"
                        word_ids="verse_id._interlinearing_verse()" dict_id="dict_id"/>
                 </td>
             </tr>

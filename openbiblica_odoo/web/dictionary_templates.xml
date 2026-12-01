@@ -2,7 +2,7 @@
 <odoo>
 
     <template id="dictionaries_template" name="Dictionaries">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <table class="table table-sm o_main_table">
                     <tr>
@@ -32,7 +32,7 @@
     </template>
 
     <template id="dictionary_editor" name="Dictionary Editor">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <h3>Dictionary Project Form</h3>
                 <form t-attf-action="/save/dictionary" method="post" role="form" class="tag_text js_website_submit_form o_editor" enctype="multipart/form-data">
@@ -105,7 +105,7 @@
     </template>
 
     <template id="view_dictionary" name="Dictionary">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="o_edit_mode" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids"/>
                 <table class="table table-sm" id="dictionary">
@@ -215,7 +215,7 @@
                     </tr>
                 </table>
                 <t t-if="not biblica_id and dictionary_id.default_bible_id" t-set="biblica_id" t-value="dictionary_id.default_bible_id"/>
-                <t t-call="openbiblica.word_table" />
+                <t t-call="openbiblica_odoo.word_table" />
                 <div class="mt32 mb32" align="center">
                     <span><a href="javascript: window.history.back()" class="btn btn-sm btn-danger">Back</a></span>
                 </div>
@@ -224,7 +224,7 @@
     </template>
 
     <template id="view_dictionary_search" name="Search Dictionary Result">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="o_edit_mode" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids"/>
                 <div class="row">
@@ -236,7 +236,7 @@
                     </div>
                 </div>
                 <t t-if="not biblica_id and dictionary_id.default_bible_id" t-set="biblica_id" t-value="dictionary_id.default_bible_id"/>
-                <t t-call="openbiblica.word_table" />
+                <t t-call="openbiblica_odoo.word_table" />
             </div>
         </t>
     </template>
@@ -303,7 +303,7 @@
                     </t>
                 </td>
                 <td>
-                    <t t-call="openbiblica.meanings" />
+                    <t t-call="openbiblica_odoo.meanings" />
                 </td>
             </tr>
             <tr t-if="len(results)">
@@ -341,7 +341,7 @@
     </template>
 
     <template id="view_word" name="word">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12 pt16 pb16" style="text-align: center;">
@@ -377,7 +377,7 @@
     </template>
 
     <template id="view_meaning" name="meaning">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="o_edit_mode" t-if="meaning_id.create_id == user_id or user_id in meaning_id.dictionary_id.team_ids"/>
                 <div class="row">

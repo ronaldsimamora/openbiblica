@@ -42,7 +42,7 @@ Odoo 20 Community port of the Odoo 14 module Openbiblica 1.4 (https://www.openbi
     ],
     'assets': {
         'web.assets_frontend': [
-            'openbiblica/static/src/js/openbiblica.js',
+            'openbiblica_odoo/static/src/js/openbiblica.js',
         ],
     },
     'installable': True,

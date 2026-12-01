@@ -28,7 +28,7 @@ class WebsiteExport(http.Controller):
         if book_id.description:
             rest += '\\h %s\n' % book_id.description
         write_binary_text(book_id, 'rest', rest)
-        return request.render("openbiblica.export_usfm", {'chapter_id': book_id.chapter_ids[0]})
+        return request.render("openbiblica_odoo.export_usfm", {'chapter_id': book_id.chapter_ids[0]})
 
     @http.route('/export/continue/usfm/<model("openbiblica.chapter"):chapter_id>', type='http', auth="user",
                 website=True)
@@ -46,7 +46,7 @@ class WebsiteExport(http.Controller):
                 ('sequence', '>', chapter_id.sequence)], limit=1)
             if next_chapter_id:
                 write_binary_text(book_id, 'rest', rest)
-                return request.render("openbiblica.export_usfm", {'chapter_id': next_chapter_id})
+                return request.render("openbiblica_odoo.export_usfm", {'chapter_id': next_chapter_id})
 
             write_binary_text(book_id, 'files', rest)
             book_id.rest = False
@@ -54,4 +54,4 @@ class WebsiteExport(http.Controller):
 
     @http.route('/viewhtml/<model("openbiblica.book"):book_id>', type='http', auth="public", website=True)
     def view_html(self, book_id=None, **kwargs):
-        return request.render("openbiblica.view_html", {'book_id': book_id})
+        return request.render("openbiblica_odoo.view_html", {'book_id': book_id})

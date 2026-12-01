@@ -38,7 +38,7 @@ class WebsiteDictionary(http.Controller):
         values = {
             'dicts': request.env['openbiblica.dictionary'].sudo().search([]),
         }
-        return request.render("openbiblica.dictionaries_template", values)
+        return request.render("openbiblica_odoo.dictionaries_template", values)
 
     @http.route('/create/dictionary', type='http', auth="user", website=True)
     def create_dictionary(self, **kwargs):
@@ -46,7 +46,7 @@ class WebsiteDictionary(http.Controller):
             'source_langs': request.env['openbiblica.lang'].sudo().search([('allow_dictionary', '=', True)]),
             'langs': request.env['openbiblica.lang'].sudo().search([]),
         }
-        return request.render("openbiblica.dictionary_editor", values)
+        return request.render("openbiblica_odoo.dictionary_editor", values)
 
     @http.route(['/save/dictionary'], type='http', auth="user", methods=['POST'], website=True)
     def save_dictionary(self, **kwargs):
@@ -136,7 +136,7 @@ class WebsiteDictionary(http.Controller):
             'page': page,
             'sorting': sorting,
         }
-        return request.render("openbiblica.view_dictionary", values)
+        return request.render("openbiblica_odoo.view_dictionary", values)
 
     @http.route('/edit/dictionary', type='http', auth="user", methods=['POST'], website=True)
     def edit_dictionary(self, **kwargs):
@@ -148,7 +148,7 @@ class WebsiteDictionary(http.Controller):
                 'source_langs': request.env['openbiblica.lang'].sudo().search([('allow_dictionary', '=', True)]),
                 'langs': request.env['openbiblica.lang'].sudo().search([]),
             }
-            return request.render("openbiblica.dictionary_editor", values)
+            return request.render("openbiblica_odoo.dictionary_editor", values)
         return go_back()
 
     @http.route(['/search/dictionary/'], type='http', auth="public", website=True, csrf=False)
@@ -201,7 +201,7 @@ class WebsiteDictionary(http.Controller):
             'sorting': sorting,
             'dictionary_id': dictionary_id,
         }
-        return request.render("openbiblica.view_dictionary_search", values)
+        return request.render("openbiblica_odoo.view_dictionary_search", values)
 
     @http.route(['/remove/meaning/<model("openbiblica.meaning"):meaning_id>'], type='http', auth='user', website=True, methods=['POST'])
     def remove_meaning(self, meaning_id=None, **kwargs):
@@ -253,7 +253,7 @@ class WebsiteDictionary(http.Controller):
             'total': total,
             'page': page,
         }
-        return request.render("openbiblica.view_word", values)
+        return request.render("openbiblica_odoo.view_word", values)
 
     @http.route(['/meaning/<model("openbiblica.meaning"):meaning_id>',
                  '/meaning/<model("openbiblica.meaning"):meaning_id>/page/<int:page>'],
@@ -275,7 +275,7 @@ class WebsiteDictionary(http.Controller):
             'total': total,
             'page': page,
         }
-        return request.render("openbiblica.view_meaning", values)
+        return request.render("openbiblica_odoo.view_meaning", values)
 
     @http.route(['/add/dictionaryteam'], type='http', auth="user", methods=['POST'], website=True)
     def add_dictionaryteam(self, **kwargs):

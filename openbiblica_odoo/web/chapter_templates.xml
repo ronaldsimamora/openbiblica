@@ -2,7 +2,7 @@
 <odoo>
 
     <template id="view_chapter" name="Chapter">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_editor">
                 <div class="o_source_menu" t-if="source_id"/>
                 <div class="o_edit_mode" t-if="bible_id.create_id == user_id or user_id in bible_id.team_ids"/>
@@ -85,7 +85,7 @@
                     <tr>
                         <td t-if="source_id"/>
                         <td>
-                            <t t-call="openbiblica.verse_pager" classname="'float-end'"/>
+                            <t t-call="openbiblica_odoo.verse_pager" classname="'float-end'"/>
                         </td>
                     </tr>
                     <tr t-foreach="verse_results" t-as="main_verse">
@@ -111,20 +111,20 @@
                             </h5>
                         </td>
                         <td name='show_items' style="display:none;">
-                            <t t-if="len(chapter_id.verse_ids) > l" t-call="openbiblica.edit_verse_form"
+                            <t t-if="len(chapter_id.verse_ids) > l" t-call="openbiblica_odoo.edit_verse_form"
                                verse="chapter_id.verse_ids[l]"/>
                         </td>
                     </tr>
                     <tr t-if="chapter_id.create_id == user_id or user_id in chapter_id.bible_id.team_ids" name='show_items' style="display:none;">
                         <td name="source_item" t-if="source_id"/>
                         <td>
-                            <t t-call="openbiblica.add_verse_form"/>
+                            <t t-call="openbiblica_odoo.add_verse_form"/>
                         </td>
                     </tr>
                     <tr>
                         <td t-if="source_id"/>
                         <td>
-                            <t t-call="openbiblica.verse_pager" classname="'float-end'"/>
+                            <t t-call="openbiblica_odoo.verse_pager" classname="'float-end'"/>
                         </td>
                     </tr>
                 </table>

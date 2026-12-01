@@ -39,7 +39,7 @@ class WebsiteBiblica(http.Controller):
     # ------------------------------------------------------------------
     @http.route(MY_HOME, type='http', auth="user", website=True)
     def my_projects(self, **kwargs):
-        return request.render("openbiblica.my_projects", {'user_id': request.env.user})
+        return request.render("openbiblica_odoo.my_projects", {'user_id': request.env.user})
 
     # ------------------------------------------------------------------
     # bible
@@ -49,14 +49,14 @@ class WebsiteBiblica(http.Controller):
         values = {
             'biblicas': request.env['openbiblica.bible'].sudo().search([]),
         }
-        return request.render("openbiblica.biblicas", values)
+        return request.render("openbiblica_odoo.biblicas", values)
 
     @http.route('/create/bible', type='http', auth="user", website=True)
     def create_biblica(self, **kwargs):
         values = {
             'langs': request.env['openbiblica.lang'].sudo().search([]),
         }
-        return request.render("openbiblica.bible_editor", values)
+        return request.render("openbiblica_odoo.bible_editor", values)
 
     @http.route(['/save/bible'], type='http', auth="user", methods=['POST'], website=True)
     def save_biblica(self, **kwargs):
@@ -90,7 +90,7 @@ class WebsiteBiblica(http.Controller):
                 'bible_id': bible_id,
                 'langs': request.env['openbiblica.lang'].sudo().search([]),
             }
-            return request.render("openbiblica.bible_editor", values)
+            return request.render("openbiblica_odoo.bible_editor", values)
         return go_back()
 
     @http.route(['/remove/bible/<model("openbiblica.bible"):bible_id>'], type='http', auth='user', website=True, methods=['POST'])
@@ -107,7 +107,7 @@ class WebsiteBiblica(http.Controller):
                     'chapter_id': book_id.chapter_ids[0].id,
                     'bible_id': bible_id.id,
                 }
-                return request.render("openbiblica.remove", values)
+                return request.render("openbiblica_odoo.remove", values)
             bible_id.unlink()
             return request.redirect(MY_HOME)
         return request.redirect('/')
@@ -120,7 +120,7 @@ class WebsiteBiblica(http.Controller):
             'user_id': request.env.user,
             'bible_id': bible_id,
         }
-        return request.render("openbiblica.view_biblica", values)
+        return request.render("openbiblica_odoo.view_biblica", values)
 
     # ------------------------------------------------------------------
     # book
@@ -135,7 +135,7 @@ class WebsiteBiblica(http.Controller):
                 'sequence': len(bible_id.book_ids) + 1,
                 'name': kwargs.get('name'),
             }
-            return request.render("openbiblica.book_form", values)
+            return request.render("openbiblica_odoo.book_form", values)
         return go_back()
 
     @http.route(['/save/book'], type='http', auth="user", methods=['POST'], website=True)
@@ -204,7 +204,7 @@ class WebsiteBiblica(http.Controller):
                 'book_id': book_id,
                 'bible_id': bible_id,
             }
-            return request.render("openbiblica.book_form", values)
+            return request.render("openbiblica_odoo.book_form", values)
         return request.redirect('/bible/%s' % slug(bible_id))
 
     @http.route(['/remove/book/<model("openbiblica.book"):book_id>'], type='http', auth="user", website=True, methods=['POST'])
@@ -219,7 +219,7 @@ class WebsiteBiblica(http.Controller):
                 values = {
                     'chapter_id': book_id.chapter_ids[0].id,
                 }
-                return request.render("openbiblica.remove", values)
+                return request.render("openbiblica_odoo.remove", values)
             book_id.files = False
             book_id.unlink()
             return request.redirect('/bible/%s' % slug(bible_id))
@@ -240,7 +240,7 @@ class WebsiteBiblica(http.Controller):
             'prev_id': Book.search([('bible_id', '=', bible_id.id), ('sequence', '=', seq - 1)], limit=1),
             'next_id': Book.search([('bible_id', '=', bible_id.id), ('sequence', '=', seq + 1)], limit=1),
         }
-        return request.render("openbiblica.view_book", values)
+        return request.render("openbiblica_odoo.view_book", values)
 
     # ------------------------------------------------------------------
     # chapter
@@ -297,7 +297,7 @@ class WebsiteBiblica(http.Controller):
             'verse_total': verse_total,
             'page': page,
         }
-        return request.render("openbiblica.view_chapter", values)
+        return request.render("openbiblica_odoo.view_chapter", values)
 
     @http.route(['/add/chapter'], type='http', auth='user', methods=['POST'], website=True)
     def add_chapter(self, **kwargs):
@@ -389,7 +389,7 @@ class WebsiteBiblica(http.Controller):
             'prev_id': prev_id,
             'next_id': next_id,
         }
-        return request.render("openbiblica.view_verse", values)
+        return request.render("openbiblica_odoo.view_verse", values)
 
     @http.route(['/add/verse'], type='http', auth='user', methods=['POST'], website=True)
     def add_verse(self, **kwargs):
@@ -562,7 +562,7 @@ class WebsiteBiblica(http.Controller):
             'total': total,
             's_lang': s_lang,
         })
-        return request.render("openbiblica.view_search", values)
+        return request.render("openbiblica_odoo.view_search", values)
 
     # ------------------------------------------------------------------
     # team

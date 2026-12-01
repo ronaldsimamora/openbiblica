@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="view_book" name="Book">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_editor">
                 <div class="o_edit_mode" t-if="bible_id.create_id == user_id or user_id in bible_id.team_ids"/>
 <!--
@@ -98,7 +98,7 @@
                                 <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/dict/#{slug(book_id)}" name='show_items' style="display:none;" class="btn btn-danger btn-sm" data-ob-confirm="Remove the dictionary of this book?">Remove</button>
                             </p>
                             <span t-if="book_id.source_id">
-                                <t t-call="openbiblica.select_dictionary" />
+                                <t t-call="openbiblica_odoo.select_dictionary" />
                             </span>
                         </td>
                     </tr>
@@ -144,7 +144,7 @@
     </template>
 
     <template id="book_form" name="Book Form">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <h3>Biblica Book Form</h3>
                 <form t-if='bible_id.create_id == user_id or user_id in bible_id.team_ids' t-attf-action="/save/book"
@@ -220,7 +220,7 @@
     </template>
 
     <template id="source_book" name="Add New Source">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_add_book_source">
                 <h3>Add Source for <span t-field="book_id.bible_id.name"/>, <span t-field="book_id.name"/> :</h3>
                 <form t-attf-action="/sourcing/c" method="post" role="form" class="tag_text js_website_submit_form">
@@ -283,7 +283,7 @@
     </template>
 
     <template id="export_usfm" name="Save USFM">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_install_next">
                 <h1 align="center">Save to <span t-out="chapter_id.book_id.name"></span>.usfm > chapter <span t-out="chapter_id.name"/>!</h1>
                 <form id="export_next_usfm" t-attf-action="/export/continue/usfm/#{slug(chapter_id)}" method="post" role="form">

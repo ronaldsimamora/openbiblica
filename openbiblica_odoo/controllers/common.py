@@ -58,7 +58,7 @@ def post_next(url, message=None):
 
     Used instead of redirects, because every state-changing route is POST-only.
     """
-    return request.render('openbiblica.auto_post', {'url': url, 'message': message})
+    return request.render('openbiblica_odoo.auto_post', {'url': url, 'message': message})
 
 
 def clean_direction(value):

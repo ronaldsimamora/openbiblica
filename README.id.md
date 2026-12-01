@@ -26,7 +26,7 @@ Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) 
 - **My Projects** (`/my/openbiblica`): proyek Alkitab dan kamus milik Anda atau tempat Anda menjadi anggota tim.
 - **Back office**: aplikasi Openbiblica berisi Alkitab, kitab, pasal, ayat, kata, arti, bahasa, dan pengaturan user.
 
-## Teks yang disertakan (openbiblica/data/)
+## Teks yang disertakan (openbiblica_odoo/data/)
 | Teks | Kitab | Lisensi |
 |---|---|---|
 | unfoldingWord® Hebrew Bible | 39 (Perjanjian Lama) | CC BY-SA 4.0 |
@@ -36,30 +36,30 @@ Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) 
 | Alkitab Tanpa Ragi | 1 (Matius) | Dari Openbiblica 1.4, dengan izin penulisnya |
 | Kamus Strong Yunani & Ibrani (Open Scriptures) | - | CC BY-SA |
 
-Sumber dan atribusi: [openbiblica/data/README.md](openbiblica/data/README.md).
+Sumber dan atribusi: [openbiblica_odoo/data/README.md](openbiblica_odoo/data/README.md).
 
 ## Instalasi
-1. Salin folder `openbiblica` ini ke addons path Odoo 20 Anda.
+1. Salin folder `openbiblica_odoo` ke addons path Odoo 20 Anda.
 2. Pasang paket Python di Python milik Odoo: `pip install transliterate`.
    Untuk installer Windows, jalankan PowerShell sebagai administrator:
    `& "C:\Program Files\Odoo 20.0.xxxxxxxx\python\python.exe" -m pip install --no-user transliterate`
-3. Restart Odoo, klik **Apps > Update Apps List**, cari "Openbiblica", lalu klik **Install**
+3. Restart Odoo, klik **Apps > Update Apps List**, cari "Openbiblica" (nama teknis `openbiblica_odoo`), lalu klik **Install**
    (Website dan Portal ikut terpasang).
 
 ## Memuat Alkitab dan kamus
 **Dari website** (setiap user yang login, untuk proyeknya sendiri):
 1. **My Projects > Create New** (Bible): isi nama dan bahasa, lalu **Add New** kitab dan unggah file USFM-nya.
 2. Di halaman kitab klik **Install USFM**; halaman akan menginstal kitab pasal demi pasal.
-3. **My Projects > Create New** (Dictionary): pilih bahasa sumber dan tujuan, unggah `openbiblica/data/greek.js.txt` atau
-   `openbiblica/data/hebrew.js.txt`, lalu **Install Dictionary**.
+3. **My Projects > Create New** (Dictionary): pilih bahasa sumber dan tujuan, unggah `openbiblica_odoo/data/greek.js.txt` atau
+   `openbiblica_odoo/data/hebrew.js.txt`, lalu **Install Dictionary**.
 
 **Semua sekaligus** (sekitar 3 menit untuk ~101.000 ayat dan kedua kamus), lewat Odoo shell:
 
 ```
-python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py
+python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica_odoo/scripts/load_all_data.py
 ```
 
-Untuk installer Windows, `openbiblica/scripts/create_ready_db.ps1` (PowerShell sebagai administrator) membuat database baru,
+Untuk installer Windows, `openbiblica_odoo/scripts/create_ready_db.ps1` (PowerShell sebagai administrator) membuat database baru,
 menginstal modul, dan memuat semua data sekaligus. Skrip ini menanyakan password admin database baru.
 
 ## Cara pakai
@@ -91,4 +91,4 @@ Pertanyaan dan laporan bug: mr.ronald.simamora@gmail.com atau issues di reposito
 
 ## Lisensi
 Kode: LGPL-3 ([LICENSE](LICENSE)). Modul asli © Openbiblica; port Odoo 20 oleh Ronald Simamora.
-Teks Alkitab dan kamus memakai lisensinya masing-masing: lihat [openbiblica/data/README.md](openbiblica/data/README.md).
+Teks Alkitab dan kamus memakai lisensinya masing-masing: lihat [openbiblica_odoo/data/README.md](openbiblica_odoo/data/README.md).

@@ -2,7 +2,7 @@
 <odoo>
 
     <template id="biblicas" name="Biblicas">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <table class="table table-sm o_main_table">
                     <tr>
@@ -33,7 +33,7 @@
     </template>
 
     <template id="bible_editor" name="Bible Editor">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <h3>Bible Project Form</h3>
                 <form t-attf-action="/save/bible" method="post" role="form" class="tag_text js_website_submit_form o_editor">
@@ -95,7 +95,7 @@
     </template>
 
     <template id="view_biblica" name="Biblica">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="o_edit_mode" t-if="bible_id.create_id == user_id or user_id in bible_id.team_ids"/>
                 <table class="table table-sm" id="biblica">
@@ -168,7 +168,7 @@
                             <a t-attf-href="/dictionary/#{slug(bible_id.default_dictionary_id)}" t-if="bible_id.default_dictionary_id" target="_blank">
                                 <span t-out="bible_id.default_dictionary_id.name" />
                             </a>
-                            <t t-call="openbiblica.default_dictionary" />
+                            <t t-call="openbiblica_odoo.default_dictionary" />
                         </td>
                     </tr>
                     <tr>
@@ -205,7 +205,7 @@
     </template>
 
     <template id="cleaning">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_cleaning">
                 <input type="hidden" name="chapter_id" t-att-value="chapter_id"/>
                 <h1 align="center">Please wait, this could take some time.</h1>
@@ -221,7 +221,7 @@
     </template>
 
     <template id="remove">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_remove">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                 <input type="hidden" name="bible_id" t-att-value="bible_id"/>
@@ -235,7 +235,7 @@
     </template>
     
     <template id="sourcing">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_sourcing_b">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                 <input type="hidden" name="bible_id" t-att-value="bible_id"/>
@@ -251,7 +251,7 @@
 
     <!-- "copying" and "remove_source" were rendered by the Odoo 14 controllers but never defined -->
     <template id="copying">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_copying_b">
                 <input type="hidden" name="bible_id" t-att-value="bible_id"/>
                 <input type="hidden" name="book_id" t-att-value="book_id"/>
@@ -265,7 +265,7 @@
     </template>
 
     <template id="remove_source">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_remove_source">
                 <input type="hidden" name="bible_id" t-att-value="bible_id"/>
                 <input type="hidden" name="book_id" t-att-value="book_id"/>
@@ -279,7 +279,7 @@
     </template>
 
     <template id="source_bible" name="Add New Bible Source">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container o_add_bible_source">
                 <h3>Add Source for <span t-field="bible_id.name"/> :</h3>
                 <form action="/sourcing/b" method="post" role="form">
@@ -305,7 +305,7 @@
     </template>
 
     <template id="view_search" name="Search Result">
-        <t t-call="openbiblica.openbiblica_layout">
+        <t t-call="openbiblica_odoo.openbiblica_layout">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12 pt16 pb16" style="text-align: center;">

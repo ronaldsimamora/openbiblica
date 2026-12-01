@@ -3,7 +3,7 @@
     <!-- Odoo 14 had two separate root menus; they are now grouped under one app. -->
     <menuitem id="menu_openbiblica_root"
               name="Openbiblica"
-              web_icon="openbiblica,static/description/icon.png"
+              web_icon="openbiblica_odoo,static/description/icon.png"
               sequence="3"/>
 
     <menuitem id="menu_openbiblica_bible" name="Bibles" parent="menu_openbiblica_root" sequence="10"/>

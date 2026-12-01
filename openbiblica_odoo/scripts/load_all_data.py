@@ -10,9 +10,9 @@ import time
 from odoo.modules.module import get_module_path
 from odoo.tools.binary import BinaryBytes
 
-DATA = os.path.join(get_module_path('openbiblica'), 'data')
-LANG_XMLIDS = {'Hebrew': 'openbiblica.lang_1', 'Greek': 'openbiblica.lang_2',
-               'English': 'openbiblica.lang_3', 'Indonesia': 'openbiblica.lang_4'}
+DATA = os.path.join(get_module_path('openbiblica_odoo'), 'data')
+LANG_XMLIDS = {'Hebrew': 'openbiblica_odoo.lang_1', 'Greek': 'openbiblica_odoo.lang_2',
+               'English': 'openbiblica_odoo.lang_3', 'Indonesia': 'openbiblica_odoo.lang_4'}
 
 BIBLES = [
     # (folder, bible name, language, description)
