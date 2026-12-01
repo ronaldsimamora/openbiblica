@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="dictionaries_template" name="Dictionaries">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <table class="table table-sm o_main_table">
+                    <tr>
+                        <th><h4>Dictionary Name</h4></th>
+                        <th><h4>Source Language</h4></th>
+                        <th><h4>Target Language</h4></th>
+                        <th><h4>Author</h4></th>
+                    </tr>
+                    <tr t-foreach="dicts" t-as="dict_id">
+                        <td><a t-attf-href="/dictionary/#{slug(dict_id)}"><h5 t-out="dict_id.name"/></a></td>
+                        <td><h5 t-out="dict_id.source_lang_id.name"/></td>
+                        <td><h5 t-out="dict_id.target_lang_id.name"/></td>
+                        <td><h5 t-out="dict_id.create_id.sudo().name"/></td>
+                    </tr>
+                    <tr>
+                        <td align="left">
+                            <a role="button" href="/create/dictionary" class="btn btn-sm btn-danger">Create New</a></td>
+                        <td/>
+                        <td/>
+                    </tr>
+                </table>
+                <div class="mt32 mb32" align="center">
+                    <span><a href="javascript: window.history.back()" class="btn btn-sm btn-danger">Back</a></span>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="dictionary_editor" name="Dictionary Editor">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <h3>Dictionary Project Form</h3>
+                <form t-attf-action="/save/dictionary" method="post" role="form" class="tag_text js_website_submit_form o_editor" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input t-if="dictionary_id" type="hidden" name="dictionary_id" t-att-value="dictionary_id.id"/>
+                    <div class="row mb-3">
+                        <label class="col-md-2 col-form-label" for="name">Dictionary Title*</label>
+                        <div class="col-md-8">
+                            <input type="text" name="name" required="True" class="form-control" t-att-value="dictionary_id.name if dictionary_id else ''" placeholder="e.g. New OpenBiblica Version"/>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="source_lang_id">Source Language</label>
+                        <div class="col-md-8">
+                            <select id="source_lang_id" name="source_lang_id" t-attf-class="form-control">
+                                <option value="">Select...</option>
+                                <option t-foreach="source_langs" t-as="slg" t-att-value="slg.id"
+                                        t-att-selected="slg.id == dictionary_id.source_lang_id.id if dictionary_id else slg.id == ''">
+                                    <t t-out="slg.name"/>
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="target_lang_id">Target Language</label>
+                        <div class="col-md-8">
+                            <select id="target_lang_id" name="target_lang_id" t-attf-class="form-control">
+                                <option value="">Select...</option>
+                                <option t-foreach="langs" t-as="lg" t-att-value="lg.id"
+                                        t-att-selected="lg.id == dictionary_id.target_lang_id.id if dictionary_id else lg.id == ''">
+                                    <t t-out="lg.name"/>
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="lang_button"/>
+                        <div class="col-md-8">
+                            <a href="#" name="switch_show" class="btn btn-sm btn-danger">My target language is not in the list</a>
+                        </div>
+                    </div>
+                    <div name='show_items' style="display:none;" class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="target_lang_id">New Target Language Name*</label>
+                        <div class="col-md-8">
+                            <input type="text" name="lang_name" class="form-control" placeholder="e.g. Bahasa Indonesia"/>
+                        </div>
+                    </div>
+                    <div name='show_items' style="display:none;" class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="target_lang_id">Orientation</label>
+                        <div class="col-md-8">
+                            <select id="direction" name="direction" t-attf-class="form-control">
+                                <option value="ltr">Left-to-Right</option>
+                                <option value="rtl">Right-to-Left</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-lg-2 col-form-label mb16" for="file">Upload js file</label>
+                        <div class="col-md-8">
+                            <input type="file" class="oe_import_file" name="file" accept=".txt"/>
+                        </div>
+                    </div>
+                    <div class="mt32 mb32" align="center">
+                        <span><a href="javascript: window.history.back()" class="btn btn-sm btn-danger">Back</a></span>
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="view_dictionary" name="Dictionary">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <div class="o_edit_mode" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids"/>
+                <table class="table table-sm" id="dictionary">
+                    <tr id="dictionary">
+                        <td width="20%"><h1>Dictionary Name</h1></td>
+                        <td name='source_dictionary'/>
+                        <td>
+                            <h1 t-out="dictionary_id.name"/>
+                            <span name='show_items' style="display:none;" t-if="dictionary_id.create_id == user_id">
+                                <form t-attf-action="/edit/dictionary" method="post" role="form" class="tag_text js_website_submit_form">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="dictionary_id" t-att-value="dictionary_id.id"/>
+                                    <button type="submit" class="btn btn-warning btn-sm">Edit Project Title</button>
+                                    <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/dictionary/#{slug(dictionary_id)}" class="btn btn-sm btn-danger" data-ob-confirm="Remove this dictionary and all its meanings?">Remove this project</button>
+                                </form>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr id="author">
+                        <td>Author</td>
+                        <td name='source_author'/>
+                        <td><span t-out="dictionary_id.create_id.sudo().name"/></td>
+                    </tr>
+                    <tr id="team">
+                        <td>Team</td>
+                        <td name='source_team'/>
+                        <td>
+                            <form t-if='dictionary_id.create_id == user_id' t-attf-action="/add/dictionaryteam"
+                                  method="post" role="form" class="tag_text js_website_submit_form" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="dictionary_id" t-att-value="dictionary_id.id"/>
+                                <input type="text" name="email" required="True" class="mt4 mb4" placeholder="Email Address"/>
+                                <button type="submit" class="btn btn-primary btn-sm">Add New Team</button>
+                            </form>
+                            <t t-foreach="dictionary_id.team_ids" t-as="team">
+                                <h5>
+                                    <span t-out="team.sudo().name"/>
+                                    <span class="mb8" t-if="dictionary_id.create_id == user_id" name='show_items' style="display:none;">
+                                        <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/dictionaryteam/#{slug(dictionary_id)}/#{slug(team)}" class="btn btn-sm btn-danger" data-ob-confirm="Remove this team member?">Remove</button>
+                                    </span>
+                                </h5>
+                            </t>
+                        </td>
+                    </tr>
+                    <tr id="source_lang">
+                        <td>Source Language</td>
+                        <td name='source_lang'/>
+                        <td><span t-field="dictionary_id.source_lang_id"/></td>
+                    </tr>
+                    <tr id="target_lang">
+                        <td>Target Language</td>
+                        <td name='target_lang'/>
+                        <td><span t-field="dictionary_id.target_lang_id"/></td>
+                    </tr>
+                    <tr id="default_bible">
+                        <td>Default Bible</td>
+                        <td name='default_bible_dict'/>
+                        <td>
+                            <a t-if="dictionary_id.default_bible_id" target="_blank"
+                               t-attf-href="/bible/#{slug(dictionary_id.default_bible_id)}">
+                                <span t-field="dictionary_id.default_bible_id.name"/></a>
+                            <div t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids" name='show_items' style="display:none;">
+                                <form t-attf-action="/default/bible/#{slug(dictionary_id)}" method="post" role="form" class="o_default_bible">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="source_lang_id" t-att-value="dictionary_id.source_lang_id.id"/>
+                                    <ul class="nav navbar-nav ms-auto">
+                                        <li><div style="margin-right: 4px;">
+                                            <select name="biblica_id" class="form-control">
+                                                <option value="">Default Bible...</option>
+                                            </select>
+                                        </div></li>
+                                    </ul>
+                                    <button type="submit" class="btn btn-primary btn-sm">Select Default Bible</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr id="dict_reference">
+                        <td>Dictionary Reference</td>
+                        <td name='dict_reference'/>
+                        <td>
+                            <a t-if="dictionary_id.dict_reference_id" target="_blank"
+                               t-attf-href="/dictionary/#{slug(dictionary_id.dict_reference_id)}">
+                                <span t-field="dictionary_id.dict_reference_id.name"/></a>
+                            <div t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids" name='show_items' style="display:none;">
+                                <form t-attf-action="/reference/#{slug(dictionary_id)}" method="post" role="form" class="o_dict_reference">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="dict_lang_id" t-att-value="dictionary_id.source_lang_id.id"/>
+                                    <ul class="nav navbar-nav ms-auto">
+                                        <li><div style="margin-right: 4px;">
+                                            <select name="dict_reference_id" class="form-control">
+                                                <option value="">Dictionary Reference...</option>
+                                            </select>
+                                        </div></li>
+                                    </ul>
+                                    <button type="submit" class="btn btn-primary btn-sm">Select Dictionary Reference</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr id="install" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids and dictionary_id.files">
+                        <td>Install Dictionary</td>
+                        <td name='install_dict'/>
+                        <td>
+                            <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/install/dictionary/#{slug(dictionary_id)}" class="btn btn-sm btn-danger">Install Dictionary</button>
+                        </td>
+                    </tr>
+                </table>
+                <t t-if="not biblica_id and dictionary_id.default_bible_id" t-set="biblica_id" t-value="dictionary_id.default_bible_id"/>
+                <t t-call="openbiblica.word_table" />
+                <div class="mt32 mb32" align="center">
+                    <span><a href="javascript: window.history.back()" class="btn btn-sm btn-danger">Back</a></span>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="view_dictionary_search" name="Search Dictionary Result">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <div class="o_edit_mode" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids"/>
+                <div class="row">
+                    <div class="col-lg-12 pt16 pb16" style="text-align: center;">
+                        <h4><font style="font-size: 62px;">
+                            <p t-out='keyword'/>
+                            in Dictionary <span t-out='dictionary_id.name'/>
+                        </font></h4>
+                    </div>
+                </div>
+                <t t-if="not biblica_id and dictionary_id.default_bible_id" t-set="biblica_id" t-value="dictionary_id.default_bible_id"/>
+                <t t-call="openbiblica.word_table" />
+            </div>
+        </t>
+    </template>
+
+    <template id="word_table" name="word_table">
+        <table class="table table-striped o_word">
+            <tr t-if="len(results)">
+                <td t-if="dictionary_id.dict_reference_id" />
+                <td colspan="2">
+                    <span t-out='len(results)'/> from <span t-out='total'/> match found
+                    <t t-call="portal.pager" classname="'float-end'"/>
+                </td>
+            </tr>
+            <tr>
+                <td id="sorting">
+                    <table>
+                        <td>Sort By:</td>
+                        <td>
+                            <form t-attf-action="/search/dictionary/"
+                                  method="post" role="form" class="tag_text js_website_submit_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="dicti_id" t-att-value="dictionary_id.id"/>
+                                <input type="hidden" name="dict_keyword" t-att-value="keyword"/>
+                                <input type="hidden" name="sorting" value="name asc"/>
+                                <button type="submit" class="btn btn-warning btn-sm">Word</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form t-attf-action="/search/dictionary/"
+                                  method="post" role="form" class="tag_text js_website_submit_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="dicti_id" t-att-value="dictionary_id.id"/>
+                                <input type="hidden" name="dict_keyword" t-att-value="keyword"/>
+                                <input type="hidden" name="sorting" value="total desc"/>
+                                <button type="submit" class="btn btn-warning btn-sm">Total</button>
+                            </form>
+                        </td>
+                    </table>
+                </td>
+                <td t-if="dictionary_id.dict_reference_id"><span t-out="dictionary_id.dict_reference_id.name" /></td>
+                <td><span t-out="dictionary_id.name" /></td>
+            </tr>
+            <tr t-if="len(results)" t-foreach="results" t-as="word_id">
+                <td>
+                    <h5 t-field="word_id.name" />
+                    <a t-attf-href="/search/dictionary/#{slug(dictionary_id)}/keyword/#{word_id._url_keyword()}" target="_blank">
+                        <span style="color: blue;" t-out="word_id._transliterating()"/><br /></a>
+<!--
+                    <a t-attf-href="/search/bible/#{slug(biblica_id)}/word/#{word_id._url_keyword()}" target="_blank">
+                        <span style="color: red;" t-field="word_id.total"/><br /></a>
+-->
+                    <a t-if="biblica_id" t-attf-href="/search/bible/#{slug(biblica_id)}/word/#{word_id._url_keyword()}" target="_blank">
+                        <span style="color: red;" t-field="word_id.total"/><br /></a>
+                    <a t-elif="dictionary_id.dict_reference_id.default_bible_id" t-attf-href="/search/bible/#{slug(dictionary_id.dict_reference_id.default_bible_id)}/word/#{word_id._url_keyword()}" target="_blank">
+                        <span style="color: red;" t-field="word_id.total"/><br /></a>
+                </td>
+                <td t-if="dictionary_id.dict_reference_id">
+                    <t t-foreach="word_id._dictionary_meanings(dictionary_id.dict_reference_id.id)" t-as="meaning_id">
+                        <h5><span t-field="meaning_id.name"/>
+<!--
+                            ( <span t-out="meaning_id._frequency()"/> )
+-->
+                        </h5>
+                    </t>
+                </td>
+                <td>
+                    <t t-call="openbiblica.meanings" />
+                </td>
+            </tr>
+            <tr t-if="len(results)">
+                <td t-if="dictionary_id.dict_reference_id" />
+                <td colspan="2">
+                    <t t-call="portal.pager" classname="'float-end'"/>
+                </td>
+            </tr>
+            <tr t-else=""><td align="center">
+                <h4>Sorry, we can't find what you are looking for.<br/>
+                Please search again.</h4></td></tr>
+        </table>
+    </template>
+
+    <template id="meanings">
+        <t t-foreach="word_id._dictionary_meanings(dictionary_id.id)" t-as="meaning_id">
+            <h5><span t-field="meaning_id.name"/> (
+                <a target="_blank" t-attf-href="/meaning/#{slug(meaning_id)}">
+                    <span t-out="meaning_id._frequency()"/></a> )
+            <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/meaning/#{slug(meaning_id)}" name='show_items'
+               style="display:none;" data-ob-confirm="Remove this meaning?"><i class="fa fa-minus-square fa-danger"/></button>
+            </h5>
+        </t>
+        <div id="add_meaning" t-if="dictionary_id.create_id == user_id or user_id in dictionary_id.team_ids">
+            <form t-attf-action="/add/meaning/" id="add_meaning" method="post" role="form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="text" name="meaning"/>
+                <input type="hidden" name="word_id" t-att-value="word_id.id"/>
+                <input type="hidden" name="dictionary_id" t-att-value="dictionary_id.id"/>
+                <input type="hidden" name="page" t-att-value="page"/>
+                <input type="hidden" name="sorting" t-att-value="sorting"/>
+                <button id="add_meaning" type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form><br/>
+        </div>
+    </template>
+
+    <template id="view_word" name="word">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 pt16 pb16" style="text-align: center;">
+                        <h1 t-out="word_id.name"/>
+                        <h4 style="color: blue;" t-out="word_id._transliterating()"/>
+                    </div>
+                </div>
+                <table class="table table-striped">
+                    <tr t-if="len(results)">
+                        <td colspan="2">
+                            <span t-out="len(results)"/> from <span t-out="total"/> verses found
+                            <t t-call="portal.pager" classname="'float-end'"/>
+                        </td>
+                    </tr>
+                    <tr t-foreach="results" t-as="result">
+                        <td>
+                            <a t-attf-href="/verse/#{slug(result)}">
+                                <h5><span t-field="result.bible_id"/> <span t-field="result.book_id"/>
+                                    <span t-field="result.chapter"/> : <span t-field="result.name"/></h5>
+                            </a>
+                        </td>
+                        <td><h5 t-field="result.content"/></td>
+                    </tr>
+                    <tr t-if="not len(results)">
+                        <td align="center"><h4>No verse contains this word.</h4></td>
+                    </tr>
+                </table>
+                <div class="mt32 mb32" align="center">
+                    <span><a href="javascript: window.history.back()" class="btn btn-sm btn-danger">Back</a></span>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="view_meaning" name="meaning">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <div class="o_edit_mode" t-if="meaning_id.create_id == user_id or user_id in meaning_id.dictionary_id.team_ids"/>
+                <div class="row">
+                    <div class="col-lg-12 pt16 pb16" style="text-align: center;">
+                        <h4><font style="font-size: 62px;">
+                            <p t-out='meaning_id.name'/>
+                            in <span t-out='meaning_id.dictionary_id.name'/>
+                        </font></h4>
+                    </div>
+                </div>
+                <table class="table table-striped o_word">
+                    <tr t-if="len(results)">
+                        <td colspan="2">
+                            <span t-out='len(results)'/> from <span t-out='total'/> match found
+                            <t t-call="portal.pager" classname="'float-end'"/>
+                        </td>
+                    </tr>
+                    <tr t-if="len(results)" t-foreach="results" t-as="meaning">
+                        <td><span t-out="meaning.name" /></td>
+                        <td>
+                            <a t-attf-href="/search/dictionary/#{slug(meaning.dictionary_id)}/keyword/#{meaning.word_id._url_keyword()}" target="_blank">
+                                <span t-out="meaning.word_id.name" /></a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+</odoo>

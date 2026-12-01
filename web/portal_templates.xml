@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="website_menu_biblicas" model="website.menu">
+        <field name="name">Biblicas</field>
+        <field name="url">/bibles</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+
+    <record id="website_menu_dictionaries" model="website.menu">
+        <field name="name">Dictionaries</field>
+        <field name="url">/dictionaries</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+
+    <record id="website_menu_my_projects" model="website.menu">
+        <field name="name">My Projects</field>
+        <field name="url">/my/openbiblica</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+
+    <!--
+        Odoo 14 injected the editor toolbar and the search bars into portal.frontend_layout
+        (xpath on portal.user_dropdown). That structure no longer exists, so both are now part
+        of the Openbiblica page layout below.
+    -->
+    <template id="editor_toolbar" name="Openbiblica Editor Toolbar">
+        <div class="o_ob_toolbar d-flex flex-wrap gap-1 justify-content-end">
+            <div id="source_menu" class="d-none">
+                <div id="show_source_button" class="d-none">
+                    <a href="#" name="show_source" class="btn btn-sm btn-primary">Show Source</a>
+                </div>
+                <div id="hide_source_button">
+                    <a href="#" name="hide_source" class="btn btn-sm btn-warning">Hide Source</a>
+                </div>
+            </div>
+            <div id="editor_menu" class="d-none">
+                <div id="show_button">
+                    <a href="#" name="switch_show" class="btn btn-sm btn-danger">Edit Mode</a>
+                </div>
+                <div id="hide_button" class="d-none">
+                    <a href="#" name="switch_hide" class="btn btn-sm btn-primary">View Mode</a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="search_bible" name="Bible Search">
+        <form action="/search/" method="post" role="search" class="o_bible_search d-flex flex-wrap gap-1 align-items-center">
+            <select name="langu_id" class="form-select form-select-sm w-auto">
+                <option value="">Language...</option>
+            </select>
+            <select name="bib_id" class="form-select form-select-sm w-auto d-none">
+                <option value="">Biblica...</option>
+            </select>
+            <select name="boo_id" class="form-select form-select-sm w-auto d-none">
+                <option value="">Book...</option>
+            </select>
+            <select name="chap_id" class="form-select form-select-sm w-auto d-none">
+                <option value="">Chapter...</option>
+            </select>
+            <select name="ver_id" class="form-select form-select-sm w-auto d-none">
+                <option value="">Verse...</option>
+            </select>
+            <input type="text" name="keyword" class="form-control form-control-sm w-auto"
+                   placeholder="Search Bible..." t-att-value="keyword"/>
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+    </template>
+
+    <template id="search_dictionary" name="Dictionary Search">
+        <form action="/search/dictionary/" method="post" role="search"
+              class="o_dictionary_search d-flex flex-wrap gap-1 align-items-center">
+            <select name="dict_s_lang_id" class="form-select form-select-sm w-auto" required="required">
+                <option value="">Source Language...</option>
+            </select>
+            <select name="dict_t_lang_id" class="form-select form-select-sm w-auto d-none" required="required">
+                <option value="">Target Language...</option>
+            </select>
+            <select name="dicti_id" class="form-select form-select-sm w-auto d-none" required="required">
+                <option value="">Dictionary...</option>
+            </select>
+            <input type="text" name="dict_keyword" class="form-control form-control-sm w-auto"
+                   placeholder="Search Dictionary..." t-att-value="keyword"/>
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+    </template>
+
+    <template id="openbiblica_layout" name="Openbiblica Layout">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_openbiblica">
+                <div class="bg-light border-bottom py-2 mb-3 d-print-none">
+                    <div class="container d-flex flex-column gap-2">
+                        <t t-call="openbiblica.search_bible"/>
+                        <t t-call="openbiblica.search_dictionary"/>
+                        <t t-call="openbiblica.editor_toolbar"/>
+                    </div>
+                </div>
+                <t t-out="0"/>
+                <div class="oe_structure" id="oe_structure_website_openbiblica_layout_1"/>
+                <!-- Every state-changing button (remove, up/down, install, copy...) submits this form
+                     (button form="ob_post_form" formaction="..."), so those actions are POST + CSRF. -->
+                <form id="ob_post_form" method="post" class="d-none">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <!-- Self-submitting POST step, used to chain multi-step jobs without state-changing GET requests -->
+    <template id="auto_post" name="Openbiblica Next Step">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container o_install_next">
+                <h1 align="center" t-out="message or 'Please wait...'"/>
+                <form t-att-action="url" method="post" role="form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <noscript><button type="submit" class="btn btn-primary btn-sm mt8">Continue</button></noscript>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <!-- replaces the Odoo 14 inheritance of portal.portal_my_home -->
+    <template id="my_projects" name="My Biblica Projects">
+        <t t-call="openbiblica.openbiblica_layout">
+            <div class="container">
+                <table class="table">
+                    <tr>
+                        <td class="text-start"><h4><span t-field="user_id.name"/>'s Biblica Projects</h4></td>
+                        <td class="text-end"><a role="button" href="/create/bible" class="btn btn-sm btn-danger">Create New</a></td>
+                    </tr>
+                    <tr t-foreach="user_id.my_bible_ids" t-as="bible_id">
+                        <td colspan="2">
+                            <a t-attf-href="/bible/#{slug(bible_id)}"><h4><span t-out="bible_id.name"/> (As Owner)</h4></a>
+                            <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/bible/#{slug(bible_id)}" class="btn btn-sm btn-danger" data-ob-confirm="Remove this bible project and all its content?">Remove this project</button>
+                        </td>
+                    </tr>
+                    <tr t-foreach="user_id.bible_team_ids" t-as="bible_id">
+                        <td colspan="2">
+                            <a t-attf-href="/bible/#{slug(bible_id)}"><h4><span t-out="bible_id.name"/> (As Team Member)</h4></a>
+                        </td>
+                    </tr>
+                </table>
+                <table class="table">
+                    <tr>
+                        <td class="text-start"><h4><span t-field="user_id.name"/>'s Dictionary Projects</h4></td>
+                        <td class="text-end"><a role="button" href="/create/dictionary" class="btn btn-sm btn-danger">Create New</a></td>
+                    </tr>
+                    <tr t-foreach="user_id.my_dictionary_ids" t-as="dict_id">
+                        <td colspan="2">
+                            <a t-attf-href="/dictionary/#{slug(dict_id)}"><h4><span t-out="dict_id.name"/> (As Owner)</h4></a>
+                            <button type="submit" form="ob_post_form" formmethod="post" t-attf-formaction="/remove/dictionary/#{slug(dict_id)}" class="btn btn-sm btn-danger" data-ob-confirm="Remove this dictionary and all its meanings?">Remove this project</button>
+                        </td>
+                    </tr>
+                    <tr t-foreach="user_id.dictionary_team_ids" t-as="dict_id">
+                        <td colspan="2">
+                            <a t-attf-href="/dictionary/#{slug(dict_id)}"><h4><span t-out="dict_id.name"/> (As Team Member)</h4></a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

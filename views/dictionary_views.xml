@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- USERS: dedicated views (high priority number so the standard res.users views stay the default) -->
+    <record id="view_openbiblica_user_tree" model="ir.ui.view">
+        <field name="name">res.users.openbiblica.list</field>
+        <field name="model">res.users</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Users">
+                <field name="name"/>
+                <field name="login"/>
+                <field name="my_bible_ids" widget="many2many_tags"/>
+                <field name="my_dictionary_ids" widget="many2many_tags"/>
+                <field name="allow_word_mapping"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_user_form" model="ir.ui.view">
+        <field name="name">res.users.openbiblica.form</field>
+        <field name="model">res.users</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="User">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="login" readonly="1"/>
+                            <field name="allow_word_mapping"/>
+                        </group>
+                        <group>
+                            <field name="my_bible_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="my_dictionary_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="bible_team_ids" widget="many2many_tags"/>
+                            <field name="dictionary_team_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_user_search" model="ir.ui.view">
+        <field name="name">res.users.openbiblica.search</field>
+        <field name="model">res.users</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Users">
+                <field name="name"/>
+                <field name="login"/>
+                <field name="bible_team_ids"/>
+                <field name="dictionary_team_ids"/>
+                <filter string="Allowed to map words" name="allow_word_mapping"
+                        domain="[('allow_word_mapping', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_user_view" model="ir.actions.act_window">
+        <field name="name">User Settings</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_user_search"/>
+        <field name="context">{'create': False, 'delete': False}</field>
+    </record>
+
+    <record id="act_openbiblica_user_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_openbiblica_user_tree"/>
+        <field name="act_window_id" ref="act_openbiblica_user_view"/>
+    </record>
+
+    <record id="act_openbiblica_user_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_openbiblica_user_form"/>
+        <field name="act_window_id" ref="act_openbiblica_user_view"/>
+    </record>
+
+    <!-- LANGUAGE -->
+    <record id="view_openbiblica_language_tree" model="ir.ui.view">
+        <field name="name">openbiblica.lang.list</field>
+        <field name="model">openbiblica.lang</field>
+        <field name="arch" type="xml">
+            <list string="Languages">
+                <field name="name"/>
+                <field name="direction"/>
+                <field name="allow_dictionary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_language_form" model="ir.ui.view">
+        <field name="name">openbiblica.lang.form</field>
+        <field name="model">openbiblica.lang</field>
+        <field name="arch" type="xml">
+            <form string="Language">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="direction"/>
+                            <field name="allow_dictionary"/>
+                        </group>
+                        <group>
+                            <field name="dictionary_source_ids" widget="many2many_tags"/>
+                            <field name="dictionary_target_ids" widget="many2many_tags"/>
+                            <field name="bible_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_language_search" model="ir.ui.view">
+        <field name="name">openbiblica.lang.search</field>
+        <field name="model">openbiblica.lang</field>
+        <field name="arch" type="xml">
+            <search string="Language">
+                <field name="name"/>
+                <group>
+                    <filter string="Direction" name="group_by_direction" context="{'group_by': 'direction'}"/>
+                    <filter string="Allow Dictionary" name="group_by_allow_dictionary"
+                            context="{'group_by': 'allow_dictionary'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_language_view" model="ir.actions.act_window">
+        <field name="name">Languages</field>
+        <field name="res_model">openbiblica.lang</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_language_search"/>
+    </record>
+
+    <!-- DICTIONARY -->
+    <record id="view_openbiblica_dictionary_tree" model="ir.ui.view">
+        <field name="name">openbiblica.dictionary.list</field>
+        <field name="model">openbiblica.dictionary</field>
+        <field name="arch" type="xml">
+            <list string="Dictionary">
+                <field name="name"/>
+                <field name="source_lang_id"/>
+                <field name="target_lang_id"/>
+                <field name="create_id"/>
+                <field name="team_ids" widget="many2many_tags" optional="show"/>
+                <field name="default_bible_id" optional="hide"/>
+                <field name="dict_reference_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_dictionary_form" model="ir.ui.view">
+        <field name="name">openbiblica.dictionary.form</field>
+        <field name="model">openbiblica.dictionary</field>
+        <field name="arch" type="xml">
+            <form string="Dictionary">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="source_lang_id"/>
+                            <field name="target_lang_id"/>
+                            <field name="files"/>
+                        </group>
+                        <group>
+                            <field name="create_id"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                            <field name="default_bible_id"/>
+                            <field name="dict_reference_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_dictionary_search" model="ir.ui.view">
+        <field name="name">openbiblica.dictionary.search</field>
+        <field name="model">openbiblica.dictionary</field>
+        <field name="arch" type="xml">
+            <search string="Dictionary">
+                <field name="name"/>
+                <field name="source_lang_id"/>
+                <field name="target_lang_id"/>
+                <field name="team_ids"/>
+                <field name="create_id"/>
+                <group>
+                    <filter string="Source Language" name="group_by_source_lang_id"
+                            context="{'group_by': 'source_lang_id'}"/>
+                    <filter string="Target Language" name="group_by_target_lang_id"
+                            context="{'group_by': 'target_lang_id'}"/>
+                    <filter string="Creator" name="group_by_create_id" context="{'group_by': 'create_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_dictionary_view" model="ir.actions.act_window">
+        <field name="name">Dictionaries</field>
+        <field name="res_model">openbiblica.dictionary</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_dictionary_search"/>
+    </record>
+
+    <!-- WORD -->
+    <record id="view_openbiblica_word_tree" model="ir.ui.view">
+        <field name="name">openbiblica.word.list</field>
+        <field name="model">openbiblica.word</field>
+        <field name="arch" type="xml">
+            <list string="Words">
+                <field name="name"/>
+                <field name="lang_id"/>
+                <field name="total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_word_form" model="ir.ui.view">
+        <field name="name">openbiblica.word.form</field>
+        <field name="model">openbiblica.word</field>
+        <field name="arch" type="xml">
+            <form string="Word">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="lang_id"/>
+                        <field name="total"/>
+                    </group>
+                    <field name="meaning_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="dictionary_id"/>
+                            <field name="create_id"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_word_search" model="ir.ui.view">
+        <field name="name">openbiblica.word.search</field>
+        <field name="model">openbiblica.word</field>
+        <field name="arch" type="xml">
+            <search string="Word">
+                <field name="name"/>
+                <field name="lang_id"/>
+                <group>
+                    <filter string="Language" name="group_by_lang_id" context="{'group_by': 'lang_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_word_view" model="ir.actions.act_window">
+        <field name="name">Words</field>
+        <field name="res_model">openbiblica.word</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_word_search"/>
+    </record>
+
+    <!-- MEANING -->
+    <record id="view_openbiblica_meaning_tree" model="ir.ui.view">
+        <field name="name">openbiblica.meaning.list</field>
+        <field name="model">openbiblica.meaning</field>
+        <field name="arch" type="xml">
+            <list string="Meanings">
+                <field name="word_id"/>
+                <field name="name"/>
+                <field name="dictionary_id"/>
+                <field name="lang_id" optional="hide"/>
+                <field name="create_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_meaning_form" model="ir.ui.view">
+        <field name="name">openbiblica.meaning.form</field>
+        <field name="model">openbiblica.meaning</field>
+        <field name="arch" type="xml">
+            <form string="Meaning">
+                <sheet>
+                    <group>
+                        <field name="word_id"/>
+                        <field name="name"/>
+                        <field name="dictionary_id"/>
+                        <field name="create_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_meaning_search" model="ir.ui.view">
+        <field name="name">openbiblica.meaning.search</field>
+        <field name="model">openbiblica.meaning</field>
+        <field name="arch" type="xml">
+            <search string="Meaning">
+                <field name="name"/>
+                <field name="word_id"/>
+                <field name="dictionary_id"/>
+                <field name="create_id"/>
+                <group>
+                    <filter string="Dictionary" name="group_by_dictionary_id" context="{'group_by': 'dictionary_id'}"/>
+                    <filter string="Target Language" name="group_by_lang_id" context="{'group_by': 'lang_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_meaning_view" model="ir.actions.act_window">
+        <field name="name">Meanings</field>
+        <field name="res_model">openbiblica.meaning</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_meaning_search"/>
+    </record>
+</odoo>

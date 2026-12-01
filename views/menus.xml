@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Odoo 14 had two separate root menus; they are now grouped under one app. -->
+    <menuitem id="menu_openbiblica_root"
+              name="Openbiblica"
+              web_icon="openbiblica,static/description/icon.png"
+              sequence="3"/>
+
+    <menuitem id="menu_openbiblica_bible" name="Bibles" parent="menu_openbiblica_root" sequence="10"/>
+    <menuitem id="menu_openbiblica_bible_list" name="Bibles" parent="menu_openbiblica_bible"
+              action="act_openbiblica_bible_view" sequence="5"/>
+    <menuitem id="menu_openbiblica_book" name="Books" parent="menu_openbiblica_bible"
+              action="act_openbiblica_book_view" sequence="10"/>
+    <menuitem id="menu_openbiblica_chapter" name="Chapters" parent="menu_openbiblica_bible"
+              action="act_openbiblica_chapter_view" sequence="20"/>
+    <menuitem id="menu_openbiblica_verse" name="Verses" parent="menu_openbiblica_bible"
+              action="act_openbiblica_verse_view" sequence="30"/>
+
+    <menuitem id="menu_openbiblica_dictionary" name="Dictionaries" parent="menu_openbiblica_root" sequence="20"/>
+    <menuitem id="menu_openbiblica_word" name="Words" parent="menu_openbiblica_dictionary"
+              action="act_openbiblica_word_view" sequence="10"/>
+    <menuitem id="menu_openbiblica_meaning" name="Meanings" parent="menu_openbiblica_dictionary"
+              action="act_openbiblica_meaning_view" sequence="20"/>
+
+    <menuitem id="menu_openbiblica_config" name="Configuration" parent="menu_openbiblica_root" sequence="90"/>
+    <menuitem id="menu_openbiblica_dictionary_settings" name="Dictionary Settings" parent="menu_openbiblica_config"
+              action="act_openbiblica_dictionary_view" sequence="10"/>
+    <menuitem id="menu_openbiblica_language_settings" name="Language Settings" parent="menu_openbiblica_config"
+              action="act_openbiblica_language_view" sequence="20"/>
+    <menuitem id="menu_openbiblica_user_settings" name="User Settings" parent="menu_openbiblica_config"
+              action="act_openbiblica_user_view" sequence="30" groups="base.group_system"/>
+</odoo>

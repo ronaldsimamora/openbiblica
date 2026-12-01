@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- VERSE -->
+    <record id="view_openbiblica_verse_tree" model="ir.ui.view">
+        <field name="name">openbiblica.verse.list</field>
+        <field name="model">openbiblica.verse</field>
+        <field name="arch" type="xml">
+            <list string="Verse">
+                <field name="sequence"/>
+                <field name="chapter"/>
+                <field name="name"/>
+                <field name="content"/>
+                <field name="chapter_id"/>
+                <field name="book_id"/>
+                <field name="bible_id"/>
+                <field name="source_id" optional="hide"/>
+                <field name="source_ids" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_verse_form" model="ir.ui.view">
+        <field name="name">openbiblica.verse.form</field>
+        <field name="model">openbiblica.verse</field>
+        <field name="arch" type="xml">
+            <form string="Verse">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="chapter"/>
+                            <field name="name"/>
+                            <field name="style"/>
+                            <field name="align"/>
+                            <field name="insert_paragraph"/>
+                        </group>
+                        <group>
+                            <field name="chapter_id"/>
+                            <field name="book_id"/>
+                            <field name="bible_id"/>
+                            <field name="source_id"/>
+                            <field name="source_ids" widget="many2many_tags"/>
+                            <field name="is_interlinear"/>
+                            <field name="is_mapped"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_verse_search" model="ir.ui.view">
+        <field name="name">openbiblica.verse.search</field>
+        <field name="model">openbiblica.verse</field>
+        <field name="arch" type="xml">
+            <search string="Verse">
+                <field name="name"/>
+                <field name="content"/>
+                <field name="chapter_id"/>
+                <field name="book_id"/>
+                <field name="bible_id"/>
+                <group>
+                    <filter string="Chapter" name="group_by_chapter_id" context="{'group_by': 'chapter_id'}"/>
+                    <filter string="Book" name="group_by_book_id" context="{'group_by': 'book_id'}"/>
+                    <filter string="Bible" name="group_by_bible_id" context="{'group_by': 'bible_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_verse_view" model="ir.actions.act_window">
+        <field name="name">Verses</field>
+        <field name="res_model">openbiblica.verse</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_verse_search"/>
+    </record>
+
+    <!-- CHAPTER -->
+    <record id="view_openbiblica_chapter_tree" model="ir.ui.view">
+        <field name="name">openbiblica.chapter.list</field>
+        <field name="model">openbiblica.chapter</field>
+        <field name="arch" type="xml">
+            <list string="Chapter">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="book_id"/>
+                <field name="bible_id"/>
+                <field name="source_id" optional="hide"/>
+                <field name="source_ids" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_chapter_form" model="ir.ui.view">
+        <field name="name">openbiblica.chapter.form</field>
+        <field name="model">openbiblica.chapter</field>
+        <field name="arch" type="xml">
+            <form string="Chapter">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="book_id"/>
+                            <field name="bible_id"/>
+                        </group>
+                        <group>
+                            <field name="create_id"/>
+                            <field name="source_id"/>
+                            <field name="source_ids" widget="many2many_tags"/>
+                            <field name="is_interlinear"/>
+                        </group>
+                    </group>
+                    <field name="verse_ids">
+                        <list>
+                            <field name="sequence"/>
+                            <field name="chapter"/>
+                            <field name="name"/>
+                            <field name="content"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_chapter_search" model="ir.ui.view">
+        <field name="name">openbiblica.chapter.search</field>
+        <field name="model">openbiblica.chapter</field>
+        <field name="arch" type="xml">
+            <search string="Chapter">
+                <field name="name"/>
+                <field name="book_id"/>
+                <field name="bible_id"/>
+                <group>
+                    <filter string="Book" name="group_by_book_id" context="{'group_by': 'book_id'}"/>
+                    <filter string="Bible" name="group_by_bible_id" context="{'group_by': 'bible_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_chapter_view" model="ir.actions.act_window">
+        <field name="name">Chapters</field>
+        <field name="res_model">openbiblica.chapter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_chapter_search"/>
+    </record>
+
+    <!-- BOOK -->
+    <record id="view_openbiblica_book_tree" model="ir.ui.view">
+        <field name="name">openbiblica.book.list</field>
+        <field name="model">openbiblica.book</field>
+        <field name="arch" type="xml">
+            <list string="Book">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="title_id" optional="show"/>
+                <field name="title" optional="hide"/>
+                <field name="title_short" optional="hide"/>
+                <field name="title_abrv" optional="hide"/>
+                <field name="bible_id"/>
+                <field name="create_id"/>
+                <field name="source_id" optional="hide"/>
+                <field name="dictionary_id" optional="hide"/>
+                <field name="is_installed" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_book_form" model="ir.ui.view">
+        <field name="name">openbiblica.book.form</field>
+        <field name="model">openbiblica.book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="title_id"/>
+                            <field name="title_ide"/>
+                            <field name="title"/>
+                            <field name="title_short"/>
+                            <field name="title_abrv"/>
+                        </group>
+                        <group>
+                            <field name="bible_id"/>
+                            <field name="create_id"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                            <field name="source_id"/>
+                            <field name="source_ids" widget="many2many_tags"/>
+                            <field name="dictionary_id"/>
+                            <field name="files"/>
+                            <field name="rest"/>
+                            <field name="is_installed"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description"/>
+                    <field name="chapter_ids">
+                        <list>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_book_search" model="ir.ui.view">
+        <field name="name">openbiblica.book.search</field>
+        <field name="model">openbiblica.book</field>
+        <field name="arch" type="xml">
+            <search string="Book">
+                <field name="name"/>
+                <field name="bible_id"/>
+                <field name="lang_id"/>
+                <field name="create_id"/>
+                <group>
+                    <filter string="Language" name="group_by_lang_id" context="{'group_by': 'lang_id'}"/>
+                    <filter string="Bible" name="group_by_bible_id" context="{'group_by': 'bible_id'}"/>
+                    <filter string="Creator" name="group_by_create_id" context="{'group_by': 'create_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_book_view" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">openbiblica.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_book_search"/>
+    </record>
+
+    <!-- BIBLE -->
+    <record id="view_openbiblica_bible_tree" model="ir.ui.view">
+        <field name="name">openbiblica.bible.list</field>
+        <field name="model">openbiblica.bible</field>
+        <field name="arch" type="xml">
+            <list string="Bible">
+                <field name="name"/>
+                <field name="lang_id"/>
+                <field name="create_id"/>
+                <field name="team_ids" widget="many2many_tags" optional="show"/>
+                <field name="source_id" optional="hide"/>
+                <field name="default_dictionary_id" optional="hide"/>
+                <field name="is_installed" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_bible_form" model="ir.ui.view">
+        <field name="name">openbiblica.bible.form</field>
+        <field name="model">openbiblica.bible</field>
+        <field name="arch" type="xml">
+            <form string="Bible">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="lang_id"/>
+                            <field name="create_id"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="source_id"/>
+                            <field name="source_ids" widget="many2many_tags"/>
+                            <field name="default_dictionary_id"/>
+                            <field name="is_installed"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description"/>
+                    <field name="book_ids">
+                        <list>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="is_installed"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_openbiblica_bible_search" model="ir.ui.view">
+        <field name="name">openbiblica.bible.search</field>
+        <field name="model">openbiblica.bible</field>
+        <field name="arch" type="xml">
+            <search string="Bible">
+                <field name="name"/>
+                <field name="lang_id"/>
+                <field name="create_id"/>
+                <field name="team_ids"/>
+                <field name="source_id"/>
+                <group>
+                    <filter string="Language" name="group_by_lang_id" context="{'group_by': 'lang_id'}"/>
+                    <filter string="Creator" name="group_by_create_id" context="{'group_by': 'create_id'}"/>
+                    <filter string="Source" name="group_by_source_id" context="{'group_by': 'source_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="act_openbiblica_bible_view" model="ir.actions.act_window">
+        <field name="name">Bibles</field>
+        <field name="res_model">openbiblica.bible</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_openbiblica_bible_search"/>
+    </record>
+</odoo>
