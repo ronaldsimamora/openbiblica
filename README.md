@@ -32,6 +32,8 @@ Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahas
 | unfoldingWord® Hebrew Bible | 39 (Old Testament) | CC BY-SA 4.0 |
 | unfoldingWord® Greek New Testament | 27 (New Testament) | CC BY-SA 4.0 |
 | World English Bible (WEB) | 81 (incl. deuterocanonical) | Public domain |
+| Alkitab Indonesia | 66 (Old & New Testament) | From Openbiblica 1.4, with the authors' permission |
+| Alkitab Tanpa Ragi | 1 (Matthew) | From Openbiblica 1.4, with the authors' permission |
 | Strong's Greek & Hebrew dictionaries (Open Scriptures) | - | CC BY-SA |
 
 Sources and attribution: [openbiblica/data/README.md](openbiblica/data/README.md).
@@ -51,7 +53,7 @@ Sources and attribution: [openbiblica/data/README.md](openbiblica/data/README.md
 3. **My Projects > Create New** (Dictionary): source and target language, upload `openbiblica/data/greek.js.txt` or
    `openbiblica/data/hebrew.js.txt`, then **Install Dictionary**.
 
-**Everything at once** (about 2 minutes for ~69,000 verses and both dictionaries), from the Odoo shell:
+**Everything at once** (about 3 minutes for ~101,000 verses and both dictionaries), from the Odoo shell:
 
 ```
 python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py

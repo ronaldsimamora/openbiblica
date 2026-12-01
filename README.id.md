@@ -32,6 +32,8 @@ Video tutorial: [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM) 
 | unfoldingWord® Hebrew Bible | 39 (Perjanjian Lama) | CC BY-SA 4.0 |
 | unfoldingWord® Greek New Testament | 27 (Perjanjian Baru) | CC BY-SA 4.0 |
 | World English Bible (WEB) | 81 (termasuk deuterokanonika) | Public domain |
+| Alkitab Indonesia | 66 (Perjanjian Lama & Baru) | Dari Openbiblica 1.4, dengan izin penulisnya |
+| Alkitab Tanpa Ragi | 1 (Matius) | Dari Openbiblica 1.4, dengan izin penulisnya |
 | Kamus Strong Yunani & Ibrani (Open Scriptures) | - | CC BY-SA |
 
 Sumber dan atribusi: [openbiblica/data/README.md](openbiblica/data/README.md).
@@ -51,7 +53,7 @@ Sumber dan atribusi: [openbiblica/data/README.md](openbiblica/data/README.md).
 3. **My Projects > Create New** (Dictionary): pilih bahasa sumber dan tujuan, unggah `openbiblica/data/greek.js.txt` atau
    `openbiblica/data/hebrew.js.txt`, lalu **Install Dictionary**.
 
-**Semua sekaligus** (sekitar 2 menit untuk ~69.000 ayat dan kedua kamus), lewat Odoo shell:
+**Semua sekaligus** (sekitar 3 menit untuk ~101.000 ayat dan kedua kamus), lewat Odoo shell:
 
 ```
 python odoo-bin shell -c odoo.conf -d <database> --no-http < openbiblica/scripts/load_all_data.py

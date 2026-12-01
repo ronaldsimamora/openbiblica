@@ -18,7 +18,9 @@ BIBLES = [
     # (folder, bible name, language, description)
     ('hebrew', 'unfoldingWord Hebrew Bible', 'Hebrew', 'Old Testament in Hebrew (unfoldingWord Hebrew Bible, CC BY-SA 4.0).'),
     ('greek', 'unfoldingWord Greek New Testament', 'Greek', 'New Testament in Greek (unfoldingWord Greek New Testament, CC BY-SA 4.0).'),
+    ('indonesia', 'Alkitab Indonesia', 'Indonesia', 'Perjanjian Lama dan Perjanjian Baru dalam bahasa Indonesia (data Openbiblica 1.4).'),
     ('WorldEnglishBible', 'World English Bible (WEB)', 'English', 'World English Bible, including the deuterocanonical books. Public domain.'),
+    ('tanparagi', 'Alkitab Tanpa Ragi', 'Indonesia', 'Berita Baik berdasarkan Matius (data Openbiblica 1.4).'),
 ]
 DICTIONARIES = [
     # (file, dictionary name, source language, target language, default bible folder)

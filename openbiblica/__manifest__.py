@@ -3,7 +3,7 @@
 
 {
     'name': 'Openbiblica - Bible Study & Translation',
-    'version': '20.0.1.4.2',
+    'version': '20.0.1.4.3',
     'category': 'Website',
     'summary': 'Read, study and translate the Bible on your Odoo website: Hebrew & Greek interlinear, '
                "Strong's dictionaries, USFM import/export, side-by-side sources and team translation projects.",
