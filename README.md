@@ -11,6 +11,8 @@ published with the permission of its authors. Free, LGPL-3. Bahasa Indonesia: [R
 
 Video tutorial: [English](https://www.youtube.com/watch?v=HEne-0YYgac) · [Bahasa Indonesia](https://www.youtube.com/watch?v=9PK0p9n2ybM)
 
+Step-by-step installation and user guide (Bahasa Indonesia, Windows and Ubuntu): [PANDUAN.md](PANDUAN.md)
+
 [![Openbiblica for Odoo 20 - video tutorial](https://i.ytimg.com/vi/HEne-0YYgac/hqdefault.jpg)](https://www.youtube.com/watch?v=HEne-0YYgac)
 
 ## Features
